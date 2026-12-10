@@ -64,6 +64,7 @@
 
 /* Keeps the original light palette inside an element in both themes (e.g. the navy login hero). */
 .keep-palette {
+  --color-slate-200: #e2e8f0;
   --color-white: #fff;
   --color-slate-300: #cbd5e1;
   --color-slate-500: #64748b;

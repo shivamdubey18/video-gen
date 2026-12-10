@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
 export function AuthForm() {
   const router = useRouter();
   const params = useSearchParams();
-  const [mode, setMode] = useState<"login" | "register">("login");
+  // /login?mode=register opens straight on sign-up (used by the landing page's "Start free" buttons).
+  const [mode, setMode] = useState<"login" | "register">(params.get("mode") === "register" ? "register" : "login");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string>();
   // Keep submit disabled until hydrated so a pre-JS click can never fall back to a native submit.
