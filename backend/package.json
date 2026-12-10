@@ -1,0 +1,49 @@
+{
+  "name": "@propreel/backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "worker": "tsx watch src/jobs/worker.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "start:worker": "node dist/jobs/worker.js",
+    "typecheck": "tsc --noEmit",
+    "db:up": "docker compose up -d",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:seed": "prisma db seed",
+    "postinstall": "prisma generate",
+    "tts:smoke": "node --import tsx scripts/tts-smoke.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@aws-sdk/client-s3": "^3.1188.0",
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "@propreel/renderer": "*",
+    "@remotion/bundler": "4.0.549",
+    "@remotion/renderer": "4.0.549",
+    "bcryptjs": "^3.0.3",
+    "bullmq": "^6.7.13",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "ioredis": "^6.1.1",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/multer": "^2.3.0",
+    "@types/node": "^22.10.0",
+    "prisma": "^7.10.1",
+    "tsup": "^8.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "~5.9.3"
+  }
+}

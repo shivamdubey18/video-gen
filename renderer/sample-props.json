@@ -1,0 +1,102 @@
+{
+  "ratio": "9:16",
+  "brand": {
+    "primaryColor": "#0F172A",
+    "accentColor": "#C8A45D",
+    "textColor": "#FFFFFF",
+    "fontFamily": "Georgia, 'Times New Roman', serif"
+  },
+  "project": {
+    "name": "Aurum Heights",
+    "location": "Baner, Pune",
+    "reraNumber": "P52100012345",
+    "contactPhone": "+91 98765 43210",
+    "website": "aurumheights.in"
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "type": "hook",
+      "durationSec": 5,
+      "headline": "Wake up above the city",
+      "subline": "Luxury 3 & 4 BHK residences in Baner",
+      "voiceover": "Introducing Aurum Heights, in Baner, Pune.",
+      "mediaIds": [],
+      "media": []
+    },
+    {
+      "id": "s2",
+      "type": "location",
+      "durationSec": 8,
+      "headline": "Everything, minutes away",
+      "bullets": [
+        "5 min to Mumbai–Pune Expressway",
+        "10 min to Hinjewadi IT Park",
+        "Top schools nearby"
+      ],
+      "voiceover": "Five minutes to the Expressway and ten to Hinjewadi.",
+      "mediaIds": [],
+      "media": []
+    },
+    {
+      "id": "s3",
+      "type": "amenities",
+      "durationSec": 9,
+      "headline": "Resort living, every day",
+      "bullets": [
+        "Infinity pool",
+        "Sky lounge",
+        "Fully equipped gym",
+        "Kids' play zone"
+      ],
+      "voiceover": "An infinity pool, a sky lounge and a fully equipped gym.",
+      "mediaIds": [],
+      "media": []
+    },
+    {
+      "id": "s4",
+      "type": "configuration",
+      "durationSec": 8,
+      "headline": "Homes designed for you",
+      "bullets": [
+        "3 BHK · 1,650 sq.ft",
+        "4 BHK · 2,200 sq.ft"
+      ],
+      "voiceover": "Choose spacious three and four BHK homes.",
+      "mediaIds": [],
+      "media": []
+    },
+    {
+      "id": "s5",
+      "type": "price",
+      "durationSec": 6,
+      "headline": "Starting ₹1.85 Cr*",
+      "subline": "Launch offer: zero stamp duty",
+      "voiceover": "Starting at just one point eight five crore.",
+      "mediaIds": [],
+      "media": []
+    },
+    {
+      "id": "s6",
+      "type": "trust",
+      "durationSec": 6,
+      "headline": "Built by Aurum Developers",
+      "bullets": [
+        "25 years of trust",
+        "Possession Dec 2028"
+      ],
+      "voiceover": "By Aurum Developers, possession December 2028.",
+      "mediaIds": [],
+      "media": []
+    },
+    {
+      "id": "s7",
+      "type": "cta",
+      "durationSec": 6,
+      "headline": "Book your site visit today",
+      "voiceover": "Call now to book your site visit.",
+      "mediaIds": [],
+      "media": []
+    }
+  ]
+}

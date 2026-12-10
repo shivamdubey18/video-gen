@@ -1,0 +1,89 @@
+{
+  "style": {
+    "copy": "minimal",
+    "brief": "Quiet luxury with an editorial tone. Understate: headlines 2-6 words in sentence case, no exclamation marks, no hype words (best, amazing, unbeatable). Prefer evocative phrases such as \"Mornings above the city\". Bullets max 3, refined nouns. Voiceover calm and unhurried, about 2 words per second."
+  },
+  "totalDurationSec": {
+    "min": 42,
+    "max": 60
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": {
+        "min": 5,
+        "max": 7
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "An evocative line about the life here, not the building. Best hero image."
+    },
+    {
+      "type": "location",
+      "required": true,
+      "durationSec": {
+        "min": 6,
+        "max": 8
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "The address and what is close by, stated calmly."
+    },
+    {
+      "type": "amenities",
+      "required": true,
+      "durationSec": {
+        "min": 6,
+        "max": 9
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "The most refined amenities only, max 3."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": {
+        "min": 6,
+        "max": 8
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Residences and sizes. Interior images."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": {
+        "min": 5,
+        "max": 7
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Starting price stated plainly, no urgency. Only prices from the project details."
+    },
+    {
+      "type": "trust",
+      "required": false,
+      "durationSec": {
+        "min": 5,
+        "max": 7
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "The developer and possession date. RERA number is displayed automatically."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": {
+        "min": 5,
+        "max": 7
+      },
+      "maxMedia": 0,
+      "usesBullets": false,
+      "guidance": "A private invitation to visit, e.g. \"Visit by appointment\". Contact details are displayed automatically."
+    }
+  ]
+}

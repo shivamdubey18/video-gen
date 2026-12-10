@@ -1,0 +1,78 @@
+{
+  "style": {
+    "copy": "punchy",
+    "brief": "Fast Instagram Reel / YouTube Short. The hook is a pattern interrupt: a bold claim or question in 3-5 words. Headlines max 5 words, never full sentences; one word is auto-highlighted, so lead with a strong noun. Bullets max 3, 2-4 words each. Voiceover is short and energetic (about 2.5 words per second of scene) and is shown as word-by-word captions, so every word must earn its place. Use urgency only if the project details include an offer or launch."
+  },
+  "totalDurationSec": {
+    "min": 22,
+    "max": 38
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": {
+        "min": 3,
+        "max": 4
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Bold claim or question that stops the scroll. Best exterior or aerial image."
+    },
+    {
+      "type": "location",
+      "required": true,
+      "durationSec": {
+        "min": 3,
+        "max": 5
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Fastest wins: travel times to the biggest landmarks."
+    },
+    {
+      "type": "amenities",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 6
+      },
+      "maxMedia": 3,
+      "usesBullets": true,
+      "guidance": "Top 3 amenities as 2-4 word bullets. Amenity images."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": {
+        "min": 3,
+        "max": 5
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Configurations and sizes. Interior images."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": {
+        "min": 3,
+        "max": 5
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Starting price as the headline, offer as subline. Only prices from the project details."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": {
+        "min": 3,
+        "max": 5
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Direct command: book a site visit / call now. Contact details are displayed automatically."
+    }
+  ]
+}

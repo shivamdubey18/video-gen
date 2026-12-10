@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #fbf7ef;
+  --color-brand-100: #f4ead3;
+  --color-brand-500: #c8a45d;
+  --color-brand-600: #b08a43;
+  --color-brand-700: #8c6c33;
+  --color-ink-900: #0f172a;
+  --font-display: Georgia, "Times New Roman", serif;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased;
+}

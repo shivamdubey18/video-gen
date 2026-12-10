@@ -1,0 +1,89 @@
+{
+  "style": {
+    "copy": "reasons",
+    "brief": "Listicle: reasons to choose this project. The template shows the count and numbers every middle scene automatically, so never write digits, counts or \"Reason 1\" in headlines. Hook headline introduces the list without a number, e.g. \"Reasons to choose Aurum Heights\". Each middle scene is one reason: the headline states the benefit in 3-6 words, bullets give 2-3 supporting facts. Voiceover for each reason may start with its spoken ordinal (first, second...) in the requested language."
+  },
+  "totalDurationSec": {
+    "min": 30,
+    "max": 48
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Introduce the list. Best exterior image."
+    },
+    {
+      "type": "location",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Reason: the location and its connectivity."
+    },
+    {
+      "type": "amenities",
+      "required": true,
+      "durationSec": {
+        "min": 5,
+        "max": 7
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Reason: lifestyle amenities."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Reason: the homes themselves, sizes and layouts."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": {
+        "min": 4,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Reason: value. Only prices and offers from the project details."
+    },
+    {
+      "type": "trust",
+      "required": false,
+      "durationSec": {
+        "min": 4,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Reason: the developer, approvals, possession date. RERA number is displayed automatically."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Call to action: book a site visit. Contact details are displayed automatically."
+    }
+  ]
+}

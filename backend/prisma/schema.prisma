@@ -1,0 +1,237 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "./generated"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Org {
+  id        String         @id @default(cuid())
+  name      String
+  credits   Int            @default(0)
+  /// { primaryColor, accentColor, textColor, fontFamily, logoAssetId }
+  brandKit  Json           @default("{}")
+  users     User[]
+  projects  Project[]
+  ledger    CreditLedger[]
+  music     MusicTrack[]
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         UserRole @default(OWNER)
+  orgId        String
+  org          Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+}
+
+model Project {
+  id           String   @id @default(cuid())
+  orgId        String
+  org          Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  name         String
+  location     String
+  builderName  String?
+  reraNumber   String?
+  contactPhone String?
+  website      String?
+  /// { configurations[], priceRange, amenities[], usps[], nearby[], possession, offer, targetAudience }
+  details      Json     @default("{}")
+  assets       Asset[]
+  videos       Video[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([orgId])
+}
+
+model Asset {
+  id         String    @id @default(cuid())
+  projectId  String
+  project    Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  type       AssetType
+  storageKey String
+  url        String
+  mimeType   String
+  sizeBytes  Int
+  /// e.g. ["exterior", "pool", "living_room"]
+  tags       String[]
+  caption    String?
+  /// Video/audio only, read at upload
+  durationSec      Float?
+  hasAudio         Boolean?
+  width            Int?
+  height           Int?
+  /// { language, text, words: [{ text, start, end }] } from speech-to-text
+  transcript       Json?
+  /// "none" | "pending" | "done" | "failed"
+  transcriptStatus String    @default("none")
+  createdAt  DateTime  @default(now())
+
+  @@index([projectId])
+}
+
+model Template {
+  id            String   @id @default(cuid())
+  key           String   @unique
+  name          String
+  description   String
+  compositionId String
+  /// TemplateSlots from @propreel/renderer/schema
+  slotSchema    Json
+  ratios        String[]
+  previewUrl    String?
+  active        Boolean  @default(true)
+  videos        Video[]
+  createdAt     DateTime @default(now())
+}
+
+model MusicTrack {
+  id          String   @id @default(cuid())
+  /// null = built-in track available to every org
+  orgId       String?
+  org         Org?     @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  title       String
+  /// MusicMood from @propreel/renderer/schema
+  mood        String
+  url         String
+  durationSec Float?
+  bpm         Int?
+  /// Where the track came from / its licence, shown in the library
+  credit      String?
+  videos      Video[]
+  createdAt   DateTime @default(now())
+
+  @@index([orgId, mood])
+}
+
+model Video {
+  id         String          @id @default(cuid())
+  projectId  String
+  project    Project         @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  templateId String
+  template   Template        @relation(fields: [templateId], references: [id])
+  language   String          @default("en")
+  ratio      String          @default("9:16")
+  tone       String?
+  /// "female" | "male" | "none" | "recording" (narrationAssetId)
+  voice      String          @default("female")
+  narrationAssetId String?
+  /// Videos created together from several templates share a batchId
+  batchId    String?
+  /// "details" | "text" | "clips"
+  inputMode  String          @default("details")
+  inputText  String?
+  /// "exact" | "adapt" (for inputMode "text")
+  textMode   String?
+  /// [{ assetId, startSec, endSec, keepAudio }] for inputMode "clips"
+  clipPlan   Json?
+  /// Images/clips the user picked for this video; empty = use all project media
+  mediaIds   String[]        @default([])
+  /// Burned-in word-by-word captions
+  captions   Boolean         @default(false)
+  /// Per-video branding: { primaryColor?, accentColor?, textColor?, fontFamily?, logoAssetId? }
+  brandOverride Json?
+  /// "auto" (match script mood) | "track" (musicTrackId) | "none"
+  musicMode    String      @default("auto")
+  musicTrackId String?
+  musicTrack   MusicTrack? @relation(fields: [musicTrackId], references: [id], onDelete: SetNull)
+  prompt     String?
+  status     VideoStatus     @default(DRAFT)
+  error      String?
+  /// { [sceneId]: { url, durationSec, text } }
+  voiceovers Json            @default("{}")
+  outputUrl  String?
+  scripts    ScriptVersion[]
+  renders    RenderJob[]
+  createdAt  DateTime        @default(now())
+  updatedAt  DateTime        @updatedAt
+
+  @@index([projectId])
+  @@index([batchId])
+}
+
+model ScriptVersion {
+  id        String       @id @default(cuid())
+  videoId   String
+  video     Video        @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  version   Int
+  /// Script from @propreel/renderer/schema
+  script    Json
+  source    ScriptSource
+  createdAt DateTime     @default(now())
+
+  @@unique([videoId, version])
+}
+
+model RenderJob {
+  id            String    @id @default(cuid())
+  videoId       String
+  video         Video     @relation(fields: [videoId], references: [id], onDelete: Cascade)
+  scriptVersion Int
+  status        JobStatus @default(QUEUED)
+  progress      Float     @default(0)
+  inputProps    Json?
+  outputUrl     String?
+  error         String?
+  creditsCharged Int      @default(0)
+  startedAt     DateTime?
+  endedAt       DateTime?
+  createdAt     DateTime  @default(now())
+
+  @@index([videoId])
+}
+
+model CreditLedger {
+  id        String   @id @default(cuid())
+  orgId     String
+  org       Org      @relation(fields: [orgId], references: [id], onDelete: Cascade)
+  delta     Int
+  reason    String
+  refId     String?
+  createdAt DateTime @default(now())
+
+  @@index([orgId])
+}
+
+enum UserRole {
+  OWNER
+  MEMBER
+}
+
+enum AssetType {
+  IMAGE
+  VIDEO
+  LOGO
+  AUDIO
+}
+
+enum VideoStatus {
+  DRAFT
+  SCRIPTING
+  SCRIPTED
+  VOICING
+  RENDERING
+  READY
+  FAILED
+}
+
+enum ScriptSource {
+  LLM
+  USER_EDIT
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  DONE
+  FAILED
+}

@@ -1,0 +1,30 @@
+# Production-like stack. Run from repo root: docker compose -f infra/docker-compose.prod.yml up -d --build
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: propreel, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}", POSTGRES_DB: propreel }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    restart: unless-stopped
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+  api:
+    build: { context: .., dockerfile: infra/Dockerfile.backend }
+    env_file: ../backend/.env
+    environment:
+      DATABASE_URL: postgresql://propreel:${POSTGRES_PASSWORD}@postgres:5432/propreel
+      REDIS_URL: redis://redis:6379
+    ports: ["4000:4000"]
+    depends_on: [postgres, redis]
+    restart: unless-stopped
+  worker:
+    build: { context: .., dockerfile: infra/Dockerfile.worker }
+    env_file: ../backend/.env
+    environment:
+      DATABASE_URL: postgresql://propreel:${POSTGRES_PASSWORD}@postgres:5432/propreel
+      REDIS_URL: redis://redis:6379
+    depends_on: [postgres, redis]
+    deploy: { replicas: 1 }
+    restart: unless-stopped
+volumes:
+  pgdata:

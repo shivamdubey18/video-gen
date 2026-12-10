@@ -1,0 +1,19 @@
+# Local dev services. Ports chosen to avoid clashing with other local Postgres/Redis.
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: propreel
+      POSTGRES_PASSWORD: propreel
+      POSTGRES_DB: propreel
+    ports: ["5440:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U propreel"]
+      interval: 5s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    ports: ["6390:6379"]
+volumes:
+  pgdata:

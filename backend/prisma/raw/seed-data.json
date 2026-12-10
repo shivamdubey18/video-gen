@@ -1,0 +1,60 @@
+{
+  "templates": [
+    {
+      "key": "signature",
+      "name": "Signature",
+      "description": "Elegant serif typography, slow Ken Burns motion and a gold accent. Suits premium and luxury launches.",
+      "compositionId": "Signature",
+      "slotsFile": "../renderer/src/templates/signature/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
+    },
+    {
+      "key": "pulse",
+      "name": "Pulse",
+      "description": "Fast Reels-style cut with punch-zoom transitions, bold uppercase type, a highlighted keyword and word-by-word captions synced to the voiceover. 25-35 seconds.",
+      "compositionId": "Pulse",
+      "slotsFile": "../renderer/src/templates/pulse/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
+    },
+    {
+      "key": "atelier",
+      "name": "Atelier",
+      "description": "Quiet editorial luxury: framed photography with a slow wipe reveal, thin serif headlines, hairline rules and chapter numerals.",
+      "compositionId": "Atelier",
+      "slotsFile": "../renderer/src/templates/atelier/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
+    },
+    {
+      "key": "top-reasons",
+      "name": "Top Reasons",
+      "description": "Listicle countdown: \"N reasons to choose\" with numbered swipe-in cards and a story-style progress bar.",
+      "compositionId": "TopReasons",
+      "slotsFile": "../renderer/src/templates/top-reasons/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
+    }
+  ],
+  "music": [],
+  "demo": {
+    "orgName": "Demo Realty",
+    "name": "Demo User",
+    "email": "demo@propreel.test",
+    "password": "demo-password-123",
+    "credits": 50
+  }
+}

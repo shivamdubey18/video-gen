@@ -1,0 +1,23 @@
+# Worker image: same code as the API plus Chrome Headless Shell dependencies for Remotion.
+FROM node:22-bookworm AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY backend/package.json backend/
+COPY renderer/package.json renderer/
+RUN npm ci
+COPY backend backend
+COPY renderer renderer
+RUN npm run prisma:generate -w backend && npm run build -w backend
+
+FROM node:22-bookworm
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2 libxrandr2 libxkbcommon-dev \
+    libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2 \
+    fonts-noto fonts-noto-color-emoji \
+  && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=build /app /app
+RUN cd renderer && npx remotion browser ensure
+WORKDIR /app/backend
+CMD ["node", "dist/jobs/worker.js"]

@@ -1,0 +1,89 @@
+{
+  "style": {
+    "copy": "standard",
+    "brief": "Premium and aspirational. Headlines 3-7 words. Voiceover warm and confident, a full sentence per scene."
+  },
+  "totalDurationSec": {
+    "min": 45,
+    "max": 65
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Scroll-stopping opening line about the lifestyle or the single strongest USP. Use the best exterior/hero image."
+    },
+    {
+      "type": "location",
+      "required": true,
+      "durationSec": {
+        "min": 6,
+        "max": 9
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Connectivity and neighbourhood advantages: travel times, landmarks, schools, offices."
+    },
+    {
+      "type": "amenities",
+      "required": true,
+      "durationSec": {
+        "min": 7,
+        "max": 10
+      },
+      "maxMedia": 3,
+      "usesBullets": true,
+      "guidance": "Top 3-4 amenities as short bullets. Use amenity images (pool, gym, clubhouse, garden)."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": {
+        "min": 6,
+        "max": 9
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Unit configurations and sizes, e.g. '3 BHK · 1,650 sq.ft'. Use interior images."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": {
+        "min": 5,
+        "max": 8
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Starting price and any launch offer. Only state prices that appear in the project details."
+    },
+    {
+      "type": "trust",
+      "required": false,
+      "durationSec": {
+        "min": 5,
+        "max": 7
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Builder credibility, approvals, possession date. RERA number is displayed automatically."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": {
+        "min": 5,
+        "max": 7
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Clear call to action: book a site visit / call now. Contact details are displayed automatically."
+    }
+  ]
+}

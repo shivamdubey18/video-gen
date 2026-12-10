@@ -1,0 +1,28 @@
+{
+  "name": "@propreel/renderer",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./schema": "./src/schema.ts",
+    "./entry": "./src/index.ts",
+    "./templates": "./src/templates/index.ts",
+    "./sample": "./src/sample.ts"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:sample": "remotion render src/index.ts Signature out/sample.mp4 --props=./sample-props.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "remotion": "4.0.549",
+    "zod": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "typescript": "~5.9.3"
+  }
+}
