@@ -125,7 +125,7 @@ function AssetTile({ asset, projectId, onChange }: { asset: Asset; projectId: st
           // eslint-disable-next-line @next/next/no-img-element
           <img src={asset.url} alt={asset.tags.join(", ") || "Project media"} className="size-full object-cover" />
         )}
-        {isVideo ? <VideoIcon className="absolute left-2 top-2 size-4 text-white drop-shadow" /> : null}
+        {isVideo ? <VideoIcon className="absolute left-2 top-2 size-4 text-[#fff] drop-shadow" /> : null}
         {asset.type === "LOGO" ? <span className="absolute left-2 top-2 rounded bg-white/90 px-1.5 text-xs">Logo</span> : null}
         <button onClick={remove} aria-label="Remove media" className="absolute right-2 top-2 rounded-md bg-white/90 p-1 text-slate-600 hover:text-red-600">
           <Trash2 className="size-4" />

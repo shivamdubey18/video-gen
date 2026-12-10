@@ -1,13 +1,73 @@
 @import "tailwindcss";
 
+/* Dark mode follows a `dark` class on <html> (set before paint by the script in app/layout.tsx). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --color-brand-50: #fbf7ef;
   --color-brand-100: #f4ead3;
   --color-brand-500: #c8a45d;
   --color-brand-600: #b08a43;
   --color-brand-700: #8c6c33;
+  --color-ink-800: #1e293b;
   --color-ink-900: #0f172a;
   --font-display: Georgia, "Times New Roman", serif;
+}
+
+/*
+ * Dark theme: the app is styled with the slate scale plus white surfaces, so dark mode re-maps those
+ * colours instead of adding dark: variants to every class. Pairs stay readable because both sides
+ * flip together (e.g. a bg-ink-900 text-white button becomes light with dark text).
+ * Colours that must not change (white text over photos or video) use text-[#fff].
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-white: #111a2b; /* cards, panels, inputs */
+  --color-slate-50: #0b1120; /* page background, hovers */
+  --color-slate-100: #172033;
+  --color-slate-200: #243046; /* borders */
+  --color-slate-300: #34425b;
+  --color-slate-400: #64748b;
+  --color-slate-500: #8b9ab1; /* muted text */
+  --color-slate-600: #a8b4c6;
+  --color-slate-700: #c4cdda;
+  --color-slate-800: #dce2eb;
+  --color-slate-900: #eef2f7; /* main text */
+  --color-slate-950: #f8fafc;
+
+  --color-ink-800: #dce2eb;
+  --color-ink-900: #eef2f7;
+
+  --color-brand-50: #2a2414;
+  --color-brand-100: #3b311a;
+  --color-brand-700: #dcbf82;
+
+  --color-red-50: #2b1215;
+  --color-red-200: #5e232a;
+  --color-red-300: #7f2f38;
+  --color-red-600: #f07c7c;
+  --color-red-700: #f6a3a3;
+
+  --color-emerald-50: #0f2a20;
+  --color-emerald-100: #143528;
+  --color-emerald-500: #34d399;
+  --color-emerald-600: #4ade9f;
+  --color-emerald-700: #6ee7b7;
+
+  --color-amber-50: #2b2110;
+  --color-amber-700: #fbbf5a;
+
+  --color-blue-50: #101d33;
+  --color-blue-700: #93b4fb;
+}
+
+/* Keeps the original light palette inside an element in both themes (e.g. the navy login hero). */
+.keep-palette {
+  --color-white: #fff;
+  --color-slate-300: #cbd5e1;
+  --color-slate-500: #64748b;
+  --color-ink-900: #0f172a;
 }
 
 body {

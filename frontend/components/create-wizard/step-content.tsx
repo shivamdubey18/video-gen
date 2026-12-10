@@ -115,7 +115,7 @@ export function StepContent() {
                     <img src={a.url} alt="" className="size-full object-cover" />
                   )}
                   {a.type === "VIDEO" ? (
-                    <span className="absolute bottom-1 left-1 flex items-center gap-1 rounded bg-black/60 px-1 text-[10px] text-white">
+                    <span className="absolute bottom-1 left-1 flex items-center gap-1 rounded bg-black/60 px-1 text-[10px] text-[#fff]">
                       <VideoIcon className="size-3" /> {fmtSec(a.durationSec)}
                     </span>
                   ) : null}
