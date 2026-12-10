@@ -66,7 +66,7 @@ export type Script = z.infer<typeof ScriptSchema>;
 /** How a template wants copy written. "brief" goes to the LLM; "copy" drives the offline mock writer. */
 export const TemplateStyleSchema = z.object({
   brief: z.string(),
-  copy: z.enum(["standard", "punchy", "minimal", "reasons"]),
+  copy: z.enum(["standard", "punchy", "minimal", "reasons", "offer", "specs"]),
 });
 export type TemplateStyle = z.infer<typeof TemplateStyleSchema>;
 

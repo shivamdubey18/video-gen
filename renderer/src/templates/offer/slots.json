@@ -1,0 +1,68 @@
+{
+  "style": {
+    "copy": "offer",
+    "brief": "Performance ad that leads with the offer and the price. The hook states the offer (or the single strongest hook) in 3-5 punchy words. Every headline is at most 5 words. Only use prices, offers and figures that appear in the project details: never invent discounts, deadlines, urgency or scarcity (no \"last few units\", \"hurry\", \"limited period\" unless stated in the details). The price scene headline must contain the price exactly as given, e.g. \"Starting ₹1.85 Cr*\", and its subline carries the offer, e.g. \"Launch offer: zero stamp duty\" (omit the subline if there is no offer). Bullets are short (2-5 words) facts."
+  },
+  "totalDurationSec": {
+    "min": 20,
+    "max": 34
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": { "min": 3, "max": 4 },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "The offer or strongest hook in 3-5 words, shown huge. Subline: one supporting fact (configuration and locality). Best exterior image."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": { "min": 5, "max": 6 },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Hero scene. Headline contains the price from the project details (e.g. \"Starting ₹1.85 Cr*\"). Subline: the offer from the details, if any. Up to 3 bullets for payment plan or inclusions from the details. Skip this scene if no price is given."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": { "min": 4, "max": 5 },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "The homes: 2-4 bullets like \"3 BHK · 1,650 sq.ft\". Interior image."
+    },
+    {
+      "type": "amenities",
+      "required": true,
+      "durationSec": { "min": 4, "max": 5 },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Top 3-4 amenities as short bullets. Amenity images."
+    },
+    {
+      "type": "location",
+      "required": false,
+      "durationSec": { "min": 4, "max": 5 },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Connectivity: 2-4 bullets like \"5 min to Hinjewadi IT Park\" from the project details."
+    },
+    {
+      "type": "trust",
+      "required": false,
+      "durationSec": { "min": 3, "max": 4 },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Developer track record, approvals, possession date. RERA number is displayed automatically."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": { "min": 4, "max": 5 },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Direct call to action, e.g. book a site visit or call now. Phone, website and RERA are displayed automatically."
+    }
+  ]
+}

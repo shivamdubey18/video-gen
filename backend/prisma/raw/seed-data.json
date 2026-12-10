@@ -47,6 +47,54 @@
         "1:1",
         "16:9"
       ]
+    },
+    {
+      "key": "offer",
+      "name": "Offer",
+      "description": "Performance ad that leads with your price and launch offer: ticker tape, diagonal wipes, a starburst price badge that counts up and a pulsing call button. 20-34 seconds.",
+      "compositionId": "Offer",
+      "slotsFile": "../renderer/src/templates/offer/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
+    },
+    {
+      "key": "location-map",
+      "name": "Location Map",
+      "description": "Location-first story: an animated city map drops a pin on your project and draws routes to nearby landmarks with travel times, then shows the homes.",
+      "compositionId": "LocationMap",
+      "slotsFile": "../renderer/src/templates/location-map/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
+    },
+    {
+      "key": "spec-sheet",
+      "name": "Spec Sheet",
+      "description": "Clean, data-led fact sheet on a light background: configuration cards, prices and travel times that count up, and animated checklists.",
+      "compositionId": "SpecSheet",
+      "slotsFile": "../renderer/src/templates/spec-sheet/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
+    },
+    {
+      "key": "mosaic",
+      "name": "Mosaic",
+      "description": "Magazine-style collage: several photos per scene in grids whose tiles slide in from different sides, with elegant serif type.",
+      "compositionId": "Mosaic",
+      "slotsFile": "../renderer/src/templates/mosaic/slots.json",
+      "ratios": [
+        "9:16",
+        "1:1",
+        "16:9"
+      ]
     }
   ],
   "music": [],

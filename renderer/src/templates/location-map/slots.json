@@ -1,0 +1,68 @@
+{
+  "style": {
+    "copy": "standard",
+    "brief": "Location-first story: connectivity is the hero. The location scene animates a map with a route to each landmark, so its bullets MUST each be \"<number> min to <place>\" (or \"<number> km to <place>\"), taken only from the nearby places and travel times in the project details, at most 4, place names short (2-4 words). Never invent distances or landmarks; if fewer facts are given, use fewer bullets. Headlines 3-6 words, sublines one short sentence. Other scenes follow the usual story: lifestyle, homes, value, trust, call to action."
+  },
+  "totalDurationSec": {
+    "min": 30,
+    "max": 45
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": { "min": 4, "max": 5 },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Set the scene around the address. Best aerial or exterior image. The locality is shown automatically."
+    },
+    {
+      "type": "location",
+      "required": true,
+      "durationSec": { "min": 8, "max": 10 },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "The map scene. 2-4 bullets, each exactly \"<number> min to <place>\" (or km) from the project details. Headline about connectivity; subline one supporting line."
+    },
+    {
+      "type": "amenities",
+      "required": false,
+      "durationSec": { "min": 5, "max": 6 },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "Lifestyle amenities, 3-4 short bullets. Amenity images."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": { "min": 5, "max": 6 },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "The homes: bullets like \"3 BHK · 1,650 sq.ft\". Interior image."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": { "min": 4, "max": 5 },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Headline contains the price from the project details (e.g. \"Starting ₹1.85 Cr*\"); subline an offer from the details if any. Skip if no price is given."
+    },
+    {
+      "type": "trust",
+      "required": false,
+      "durationSec": { "min": 4, "max": 5 },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Developer, approvals, possession date. RERA number is displayed automatically."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": { "min": 4, "max": 6 },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Invite a site visit. Phone, website, location and RERA are displayed automatically on the map."
+    }
+  ]
+}

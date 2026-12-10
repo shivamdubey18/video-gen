@@ -1,0 +1,89 @@
+{
+  "style": {
+    "copy": "standard",
+    "brief": "Magazine-style collage: every scene shows two or three photos side by side, like a lifestyle magazine spread. Headlines are short and elegant, at most 6 words, written like editorial titles rather than slogans (e.g. \"Mornings above the valley\"). Sublines are one calm sentence. Bullets are short facts of 2-5 words. Choose different photos for each scene wherever possible; scene numbers, location, contact details and RERA are displayed automatically, so never write them in headlines."
+  },
+  "totalDurationSec": {
+    "min": 30,
+    "max": 45
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 3,
+      "usesBullets": false,
+      "guidance": "Cover story: the project in a short elegant headline. First photo is the hero (best exterior), add 1-2 supporting photos."
+    },
+    {
+      "type": "location",
+      "required": false,
+      "durationSec": {
+        "min": 5,
+        "max": 6
+      },
+      "maxMedia": 3,
+      "usesBullets": true,
+      "guidance": "The neighbourhood and connectivity. 2-3 bullets such as \"10 min to Hinjewadi IT Park\". 2-3 photos: aerial, surroundings, views; different from the hook."
+    },
+    {
+      "type": "amenities",
+      "required": true,
+      "durationSec": {
+        "min": 5,
+        "max": 6
+      },
+      "maxMedia": 3,
+      "usesBullets": true,
+      "guidance": "Lifestyle amenities. 3-4 short bullets. 2-3 different amenity photos (pool, clubhouse, gardens)."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": {
+        "min": 5,
+        "max": 6
+      },
+      "maxMedia": 3,
+      "usesBullets": true,
+      "guidance": "The homes: types and sizes, e.g. \"3 BHK · 1,650 sq.ft\". 2-3 interior photos (living, kitchen, bedroom)."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 2,
+      "usesBullets": false,
+      "guidance": "Headline with the starting price exactly as given, e.g. \"Starting ₹1.85 Cr*\"; subline with the current offer. Only prices and offers from the project details; skip this scene if there are none."
+    },
+    {
+      "type": "trust",
+      "required": false,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 2,
+      "usesBullets": true,
+      "guidance": "The developer, approvals and possession date in 2-3 short bullets. RERA number is displayed automatically."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Invitation to visit, e.g. \"Visit the show apartment\". Phone, website and RERA are displayed automatically."
+    }
+  ]
+}

@@ -353,8 +353,8 @@ function Templates() {
     <Section id="templates">
       <SectionHeading
         eyebrow="Templates"
-        title="Four styles, one story"
-        intro="Same project, four very different ads. Hover over a template to play it, or render several at once and compare."
+        title="Eight styles, one story"
+        intro="Same project, eight very different ads. Hover over a template to play it, or render up to four at once and compare."
       />
       <div className="mt-14">
         <TemplateShowcase />

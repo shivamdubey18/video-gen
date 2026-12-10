@@ -1,0 +1,89 @@
+{
+  "style": {
+    "copy": "specs",
+    "brief": "Fact sheet: factual, data-led copy with numbers, not adjective-heavy marketing. The template numbers every scene and shows the location, RERA number and contact details automatically. Headlines are plain statements of 3-7 words. Bullets are short facts in \"label · value\" form, e.g. \"3 BHK · 1,650 sq.ft\", \"Possession · Dec 2028\", \"Towers · 4\"; location bullets are travel times in the form \"<n> min to <place>\", e.g. \"10 min to Hinjewadi IT Park\". Use only facts from the project details; never invent numbers, sizes, prices or distances. Voiceover reads the key facts naturally."
+  },
+  "totalDurationSec": {
+    "min": 28,
+    "max": 42
+  },
+  "scenes": [
+    {
+      "type": "hook",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Project name and what it is in one factual line, e.g. \"3 & 4 BHK residences in Baner\". Subline: one key fact. Best exterior image."
+    },
+    {
+      "type": "configuration",
+      "required": true,
+      "durationSec": {
+        "min": 6,
+        "max": 7
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Home types and sizes. 2-4 bullets in \"label · value\" form, e.g. \"3 BHK · 1,650 sq.ft\", \"4 BHK · 2,200 sq.ft\". Interior image."
+    },
+    {
+      "type": "price",
+      "required": false,
+      "durationSec": {
+        "min": 5,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Headline contains the starting price exactly as given, e.g. \"Starting ₹1.85 Cr*\". Subline: the current offer if any. Optional bullets for payment plan facts in \"label · value\" form. Only prices and offers from the project details; skip this scene if there are none."
+    },
+    {
+      "type": "location",
+      "required": false,
+      "durationSec": {
+        "min": 5,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Connectivity. 2-4 bullets as travel times \"<n> min to <place>\", e.g. \"5 min to Mumbai–Pune Expressway\". Aerial or neighbourhood image."
+    },
+    {
+      "type": "amenities",
+      "required": true,
+      "durationSec": {
+        "min": 5,
+        "max": 6
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Amenity checklist. 3-4 short bullets naming amenities, 1-3 words each, e.g. \"Infinity pool\", \"Clubhouse\". Amenity image."
+    },
+    {
+      "type": "trust",
+      "required": false,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 1,
+      "usesBullets": true,
+      "guidance": "Developer and approvals. 2-3 bullets in \"label · value\" form, e.g. \"Developer · Aurum Developers\", \"Possession · Dec 2028\". RERA number is displayed automatically."
+    },
+    {
+      "type": "cta",
+      "required": true,
+      "durationSec": {
+        "min": 4,
+        "max": 5
+      },
+      "maxMedia": 1,
+      "usesBullets": false,
+      "guidance": "Direct call to action, e.g. \"Book a site visit\". Phone, website, location and RERA are displayed automatically."
+    }
+  ]
+}

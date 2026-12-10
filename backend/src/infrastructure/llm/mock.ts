@@ -31,12 +31,12 @@ type Facts = {
 type Lines = { headline: string; subline?: string; bullets?: string[]; voiceover: string } | null;
 
 const ORDINALS = ["First", "Second", "Third", "Fourth", "Fifth", "Sixth"];
-const MOOD: Record<Copy, MusicMood> = { standard: "luxury", punchy: "upbeat", minimal: "calm", reasons: "upbeat" };
+const MOOD: Record<Copy, MusicMood> = { standard: "luxury", punchy: "upbeat", minimal: "calm", reasons: "upbeat", offer: "upbeat", specs: "corporate" };
 
 /** Scene copy per template style. Returns null when the project has no facts for that scene. */
 function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
   const ord = ORDINALS[reason - 1] ?? "Next";
-  const bulletCount = copy === "punchy" || copy === "minimal" ? 3 : 4;
+  const bulletCount = copy === "punchy" || copy === "minimal" || copy === "offer" ? 3 : 4;
   const bullets = (xs: string[]) => xs.slice(0, bulletCount).map((x) => clip(x, 40));
   switch (type) {
     case "hook": {
@@ -45,19 +45,23 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
         punchy: f.usps[0] ?? `This is ${f.name}`,
         minimal: f.usps[0] ?? `A quieter address in ${f.location}`,
         reasons: `Reasons to choose ${f.name}`,
+        offer: f.offer ?? f.usps[0] ?? `Now launching: ${f.name}`,
+        specs: f.name,
       }[copy];
       const voiceover = {
         standard: `Introducing ${f.name}, in ${f.location}.`,
         punchy: `Stop scrolling. ${f.name}, ${f.location}.`,
         minimal: `${f.name}. ${f.location}.`,
         reasons: `Here's why ${f.name} belongs on your list.`,
+        offer: f.offer ? `${f.name}, ${f.location}. ${f.offer}.` : `${f.name} is now launching in ${f.location}.`,
+        specs: `${f.name}, ${f.location}. Here are the facts.`,
       }[copy];
       return { headline: clip(headline, 60), subline: clip(`${f.configs.join(" & ") || "Premium homes"} in ${f.location}`, 90), voiceover };
     }
     case "location":
       if (!f.nearby.length && copy !== "standard") return null;
       return {
-        headline: { standard: "Everything, minutes away", punchy: "Minutes from everything", minimal: "The address", reasons: "Connected to everything" }[copy],
+        headline: { standard: "Everything, minutes away", punchy: "Minutes from everything", minimal: "The address", reasons: "Connected to everything", offer: "Prime location", specs: "Connectivity" }[copy],
         bullets: bullets(f.nearby),
         voiceover: clip(
           {
@@ -65,6 +69,8 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
             punchy: f.nearby.length ? `${f.nearby[0]}.` : `Right in ${f.location}.`,
             minimal: `In ${f.location}, with everything close at hand.`,
             reasons: `${ord}, the location. ${f.nearby[0] ?? ""}.`,
+            offer: f.nearby.length ? `${f.nearby[0]}.` : `Right in ${f.location}.`,
+            specs: f.nearby.length ? `${f.nearby.slice(0, 3).join(". ")}.` : `Located in ${f.location}.`,
           }[copy],
           240,
         ),
@@ -72,7 +78,7 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
     case "amenities":
       if (!f.amenities.length) return null;
       return {
-        headline: { standard: "Live the resort life", punchy: "Resort life, daily", minimal: "Considered amenities", reasons: "Resort-style amenities" }[copy],
+        headline: { standard: "Live the resort life", punchy: "Resort life, daily", minimal: "Considered amenities", reasons: "Resort-style amenities", offer: "Resort-style living", specs: "Amenities" }[copy],
         bullets: bullets(f.amenities),
         voiceover: clip(
           {
@@ -80,6 +86,8 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
             punchy: `${f.amenities.slice(0, 3).join(". ")}.`,
             minimal: `${f.amenities.slice(0, 2).join(" and ")}, quietly at your doorstep.`,
             reasons: `${ord}, the lifestyle: ${f.amenities.slice(0, 3).join(", ")}.`,
+            offer: `${f.amenities.slice(0, 3).join(", ")}, all included.`,
+            specs: `Amenities include ${f.amenities.slice(0, 4).join(", ")}.`,
           }[copy],
           240,
         ),
@@ -87,7 +95,7 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
     case "configuration":
       if (!f.configs.length) return null;
       return {
-        headline: { standard: "Homes designed for you", punchy: "Space that fits", minimal: "The residences", reasons: "Homes with room to grow" }[copy],
+        headline: { standard: "Homes designed for you", punchy: "Space that fits", minimal: "The residences", reasons: "Homes with room to grow", offer: "Spacious homes", specs: "Configurations" }[copy],
         bullets: bullets(f.configs),
         voiceover: clip(
           {
@@ -95,6 +103,8 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
             punchy: `${f.configs.join(". ")}.`,
             minimal: `Residences of ${f.configs.join(" and ")}.`,
             reasons: `${ord}, the homes: ${f.configs.join(" and ")}.`,
+            offer: `${f.configs.join(" and ")}.`,
+            specs: `Configurations: ${f.configs.join(", ")}.`,
           }[copy],
           240,
         ),
@@ -102,7 +112,7 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
     case "price":
       if (!f.price) return null;
       return {
-        headline: clip({ standard: `Starting ${f.price}`, punchy: `From ${f.price}`, minimal: `From ${f.price}`, reasons: "Smart value" }[copy], 60),
+        headline: clip({ standard: `Starting ${f.price}`, punchy: `From ${f.price}`, minimal: `From ${f.price}`, reasons: "Smart value", offer: `Starting ${f.price}`, specs: `Starting ${f.price}` }[copy], 60),
         subline: clip(copy === "reasons" ? [`Starting ${f.price}`, f.offer].filter(Boolean).join(" · ") : (f.offer ?? ""), 90) || undefined,
         voiceover: clip(copy === "reasons" ? `${ord}, the value. Starting at ${f.price}.` : `Starting at just ${f.price}.`, 240),
       };
@@ -110,13 +120,13 @@ function lines(type: SceneType, copy: Copy, f: Facts, reason: number): Lines {
       if (!f.builder && !f.possession) return null;
       return {
         headline: clip(f.builder ? `By ${f.builder}` : "Built on trust", 60),
-        bullets: f.possession ? [clip(`Possession ${f.possession}`, 40)] : undefined,
+        bullets: f.possession ? [clip(copy === "specs" ? `Possession · ${f.possession}` : `Possession ${f.possession}`, 40)] : undefined,
         voiceover: copy === "reasons" ? `${ord}, a developer you can trust.` : copy === "minimal" ? "Crafted with care, delivered with certainty." : "Built with quality you can trust.",
       };
     case "cta":
       return {
-        headline: { standard: "Book your site visit today", punchy: "Book your visit now", minimal: "Visit by appointment", reasons: "Book your site visit" }[copy],
-        voiceover: { standard: "Call now to book your site visit.", punchy: "Tap to call. Book your site visit today.", minimal: "We would be delighted to show you around.", reasons: "Book your site visit today." }[copy],
+        headline: { standard: "Book your site visit today", punchy: "Book your visit now", minimal: "Visit by appointment", reasons: "Book your site visit", offer: "Book your visit now", specs: "Schedule a site visit" }[copy],
+        voiceover: { standard: "Call now to book your site visit.", punchy: "Tap to call. Book your site visit today.", minimal: "We would be delighted to show you around.", reasons: "Book your site visit today.", offer: "Call now to book your site visit.", specs: "Call to schedule your site visit." }[copy],
       };
   }
 }

@@ -106,6 +106,10 @@ Editing a script (`PUT /videos/:id/script`) saves a new version; re-rendering it
 | `pulse` | Reels style: punch-zoom cuts, bold type, highlighted keyword, word-by-word captions | 22-38s |
 | `atelier` | Editorial luxury: framed photos, wipe reveals, thin serif, chapter numerals | 42-60s |
 | `top-reasons` | Listicle countdown with numbered swipe-in cards and a story-style progress bar | 30-48s |
+| `offer` | Performance ad leading with price and offer: ticker tape, starburst price badge, pulsing call button | 20-34s |
+| `location-map` | Animated city map with a pin and routes to landmarks with travel times | 30-45s |
+| `spec-sheet` | Light, data-led fact sheet with count-up figures, travel-time bars and checklists | 28-42s |
+| `mosaic` | Magazine-style photo collages with tiles sliding in from every side | 30-45s |
 
 Each template's `slots.json` sets the scene list and timing, plus a `style` block: `brief` is sent to the LLM so the copy matches the template's voice, and `copy` picks the offline mock writer's style. Switching a video's template (`PATCH /videos/:id { templateId }`) refits the current script to the new slots, or writes a new one if a required scene is missing.
 
