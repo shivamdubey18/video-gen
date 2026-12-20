@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { TemplateSlotSchema } from "@propreel/renderer/schema";
 import { prisma } from "../src/infrastructure/db/prisma";
@@ -51,6 +51,86 @@ async function main() {
       data: { email: d.email, name: d.name, passwordHash: await hashPassword(d.password), orgId: org.id, role: "OWNER" },
     });
     console.info(`demo user: ${d.email}`);
+  }
+
+  const demoUser = await prisma.user.findUniqueOrThrow({ where: { email: d.email } });
+  await seedDemoBrandKit(demoUser.orgId);
+  await seedDemoProjects(demoUser.orgId);
+}
+
+type DemoPhoto = { pexelsId: number; tags: string[]; caption: string; source: string };
+type DemoProject = {
+  name: string;
+  location: string;
+  builderName: string;
+  contactPhone: string;
+  website: string;
+  details: Record<string, unknown>;
+  photos: DemoPhoto[];
+};
+
+/** Fills the demo org's brand colours only if none are set, so edits made in the app are kept. */
+async function seedDemoBrandKit(orgId: string) {
+  const org = await prisma.org.findUniqueOrThrow({ where: { id: orgId } });
+  if (Object.keys((org.brandKit ?? {}) as object).length) return;
+  await prisma.org.update({ where: { id: orgId }, data: { brandKit: seed.demoBrandKit } });
+  console.info("demo brand kit");
+}
+
+/** Pexels photos (free for commercial use, pexels.com/license), downloaded once and cached locally. */
+const PHOTO_CACHE = path.resolve(__dirname, "raw", ".photo-cache");
+async function demoPhoto(id: number): Promise<Buffer> {
+  const cached = path.join(PHOTO_CACHE, `pexels-${id}.jpg`);
+  if (existsSync(cached)) return readFileSync(cached);
+  const res = await fetch(`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1920`);
+  if (!res.ok || !res.headers.get("content-type")?.startsWith("image/")) throw new Error(`Pexels photo ${id}: HTTP ${res.status}`);
+  const body = Buffer.from(await res.arrayBuffer());
+  mkdirSync(PHOTO_CACHE, { recursive: true });
+  writeFileSync(cached, body);
+  return body;
+}
+
+/**
+ * Realistic (fictional) projects with tagged photos for the demo account. Safe to re-run: existing
+ * projects are not modified (so edits made in the app survive), missing photos are added, and photo
+ * files are rewritten in case storage was cleared while the database was kept.
+ */
+async function seedDemoProjects(orgId: string) {
+  for (const p of seed.demoProjects as DemoProject[]) {
+    // Match on the .example website too, so a real project that happens to share a name is never touched.
+    let project = await prisma.project.findFirst({ where: { orgId, name: p.name, website: p.website } });
+    if (!project) {
+      const { photos: _photos, ...data } = p;
+      project = await prisma.project.create({ data: { orgId, ...data, details: data.details as object } });
+    }
+    let added = 0;
+    for (const photo of p.photos) {
+      let body: Buffer;
+      try {
+        body = await demoPhoto(photo.pexelsId);
+      } catch (e) {
+        console.warn(`  skipped photo: ${e instanceof Error ? e.message : e}`);
+        continue;
+      }
+      const key = `orgs/${orgId}/projects/${project.id}/assets/pexels-${photo.pexelsId}.jpg`;
+      const { url } = await storage.put(key, body, "image/jpeg");
+      const existing = await prisma.asset.findFirst({ where: { projectId: project.id, storageKey: key } });
+      if (existing) continue;
+      await prisma.asset.create({
+        data: {
+          projectId: project.id,
+          type: "IMAGE",
+          storageKey: key,
+          url,
+          mimeType: "image/jpeg",
+          sizeBytes: body.length,
+          tags: photo.tags,
+          caption: photo.caption,
+        },
+      });
+      added++;
+    }
+    console.info(`demo project: ${p.name} (${p.location}), ${added} new photos`);
   }
 }
 

@@ -104,5 +104,522 @@
     "email": "demo@propreel.test",
     "password": "demo-password-123",
     "credits": 50
-  }
+  },
+  "demoBrandKit": {
+    "primaryColor": "#0F3D3E",
+    "accentColor": "#C9A227",
+    "textColor": "#FFFFFF"
+  },
+  "demoProjects": [
+    {
+      "name": "Lumina Towers",
+      "location": "Baner, Pune",
+      "builderName": "Nilaya Builders",
+      "contactPhone": "+91 90000 00101",
+      "website": "https://luminatowers.example",
+      "details": {
+        "configurations": [
+          "2 BHK, 850 sq ft",
+          "3 BHK, 1,250 sq ft"
+        ],
+        "priceRange": "₹1.15 Cr onwards",
+        "amenities": [
+          "Infinity pool",
+          "Fully equipped gym",
+          "Clubhouse",
+          "Kids play area",
+          "Jogging track",
+          "Indoor games room"
+        ],
+        "usps": [
+          "Lake-facing towers",
+          "Only 4 homes per floor",
+          "Floor-to-ceiling windows"
+        ],
+        "nearby": [
+          "Balewadi High Street, 5 min",
+          "Hinjewadi IT Park, 20 min",
+          "Mumbai-Pune Expressway, 12 min",
+          "Pune University, 15 min"
+        ],
+        "possession": "Dec 2028",
+        "offer": "Zero stamp duty on bookings till 31 Jan",
+        "targetAudience": "IT professionals and young families upgrading to a premium home"
+      },
+      "photos": [
+        {
+          "pexelsId": 38197605,
+          "tags": [
+            "exterior",
+            "hero",
+            "facade"
+          ],
+          "caption": "Tower exterior",
+          "source": "https://www.pexels.com/photo/38197605/"
+        },
+        {
+          "pexelsId": 39665822,
+          "tags": [
+            "exterior",
+            "facade"
+          ],
+          "caption": "Balconies",
+          "source": "https://www.pexels.com/photo/39665822/"
+        },
+        {
+          "pexelsId": 7534561,
+          "tags": [
+            "interior",
+            "living_room"
+          ],
+          "caption": "Living room",
+          "source": "https://www.pexels.com/photo/7534561/"
+        },
+        {
+          "pexelsId": 7045991,
+          "tags": [
+            "interior",
+            "bedroom"
+          ],
+          "caption": "Bedroom",
+          "source": "https://www.pexels.com/photo/7045991/"
+        },
+        {
+          "pexelsId": 7534566,
+          "tags": [
+            "interior",
+            "kitchen"
+          ],
+          "caption": "Kitchen",
+          "source": "https://www.pexels.com/photo/7534566/"
+        },
+        {
+          "pexelsId": 6908362,
+          "tags": [
+            "pool",
+            "amenity"
+          ],
+          "caption": "Pool",
+          "source": "https://www.pexels.com/photo/6908362/"
+        },
+        {
+          "pexelsId": 17227606,
+          "tags": [
+            "gym",
+            "amenity"
+          ],
+          "caption": "Gym",
+          "source": "https://www.pexels.com/photo/17227606/"
+        },
+        {
+          "pexelsId": 7534285,
+          "tags": [
+            "interior",
+            "balcony"
+          ],
+          "caption": "Sit-out with a view",
+          "source": "https://www.pexels.com/photo/7534285/"
+        },
+        {
+          "pexelsId": 7534571,
+          "tags": [
+            "interior",
+            "bathroom"
+          ],
+          "caption": "Bathroom",
+          "source": "https://www.pexels.com/photo/7534571/"
+        },
+        {
+          "pexelsId": 133458,
+          "tags": [
+            "amenity",
+            "kids_play_area",
+            "garden"
+          ],
+          "caption": "Kids play area",
+          "source": "https://www.pexels.com/photo/133458/"
+        }
+      ]
+    },
+    {
+      "name": "Sapphire Bay Residences",
+      "location": "Powai, Mumbai",
+      "builderName": "Saptarshi Realty",
+      "contactPhone": "+91 90000 00102",
+      "website": "https://sapphirebay.example",
+      "details": {
+        "configurations": [
+          "2 BHK, 980 sq ft",
+          "3 BHK, 1,450 sq ft",
+          "4 BHK, 2,100 sq ft"
+        ],
+        "priceRange": "₹2.4 Cr onwards",
+        "amenities": [
+          "Temperature-controlled indoor pool",
+          "Sky lounge",
+          "Gym",
+          "Rooftop terrace",
+          "Concierge desk"
+        ],
+        "usps": [
+          "Lake and skyline views",
+          "Private sky-deck balconies",
+          "45-storey landmark tower"
+        ],
+        "nearby": [
+          "Hiranandani Gardens, 3 min",
+          "Powai Lake, 5 min",
+          "JVLR, 7 min",
+          "Mumbai Airport, 25 min"
+        ],
+        "possession": "Jun 2028",
+        "offer": "Pay 10% now, rest on possession",
+        "targetAudience": "Senior professionals and NRIs looking for a landmark address"
+      },
+      "photos": [
+        {
+          "pexelsId": 19446716,
+          "tags": [
+            "aerial",
+            "location",
+            "hero"
+          ],
+          "caption": "Skyline view",
+          "source": "https://www.pexels.com/photo/19446716/"
+        },
+        {
+          "pexelsId": 20852247,
+          "tags": [
+            "exterior",
+            "facade"
+          ],
+          "caption": "Tower facade",
+          "source": "https://www.pexels.com/photo/20852247/"
+        },
+        {
+          "pexelsId": 4890695,
+          "tags": [
+            "exterior"
+          ],
+          "caption": "Residential towers",
+          "source": "https://www.pexels.com/photo/4890695/"
+        },
+        {
+          "pexelsId": 7545497,
+          "tags": [
+            "interior",
+            "living_room"
+          ],
+          "caption": "Living room",
+          "source": "https://www.pexels.com/photo/7545497/"
+        },
+        {
+          "pexelsId": 7173670,
+          "tags": [
+            "interior",
+            "kitchen"
+          ],
+          "caption": "Kitchen",
+          "source": "https://www.pexels.com/photo/7173670/"
+        },
+        {
+          "pexelsId": 15210485,
+          "tags": [
+            "balcony",
+            "view",
+            "location"
+          ],
+          "caption": "Balcony view at night",
+          "source": "https://www.pexels.com/photo/15210485/"
+        },
+        {
+          "pexelsId": 7045918,
+          "tags": [
+            "amenity",
+            "terrace"
+          ],
+          "caption": "Rooftop terrace",
+          "source": "https://www.pexels.com/photo/7045918/"
+        },
+        {
+          "pexelsId": 8028623,
+          "tags": [
+            "pool",
+            "amenity"
+          ],
+          "caption": "Indoor pool",
+          "source": "https://www.pexels.com/photo/8028623/"
+        },
+        {
+          "pexelsId": 40371862,
+          "tags": [
+            "gym",
+            "amenity"
+          ],
+          "caption": "Gym",
+          "source": "https://www.pexels.com/photo/40371862/"
+        },
+        {
+          "pexelsId": 7045922,
+          "tags": [
+            "interior",
+            "bathroom"
+          ],
+          "caption": "Bathroom",
+          "source": "https://www.pexels.com/photo/7045922/"
+        }
+      ]
+    },
+    {
+      "name": "Greenfield Villas",
+      "location": "Sarjapur Road, Bengaluru",
+      "builderName": "Tarangan Developers",
+      "contactPhone": "+91 90000 00103",
+      "website": "https://greenfieldvillas.example",
+      "details": {
+        "configurations": [
+          "3 BHK villa, 2,400 sq ft",
+          "4 BHK villa, 3,100 sq ft"
+        ],
+        "priceRange": "₹3.2 Cr onwards",
+        "amenities": [
+          "Community pool",
+          "Clubhouse",
+          "Kids play area",
+          "Landscaped gardens",
+          "Tennis court"
+        ],
+        "usps": [
+          "Private garden with every villa",
+          "Only 48 villas on 12 acres",
+          "Gated community with 24x7 security"
+        ],
+        "nearby": [
+          "International schools, 5 min",
+          "Wipro Corporate Office, 10 min",
+          "Outer Ring Road, 15 min"
+        ],
+        "possession": "Ready to move in",
+        "offer": "Free modular kitchen on bookings this month",
+        "targetAudience": "Families moving from apartments to an independent home"
+      },
+      "photos": [
+        {
+          "pexelsId": 7031594,
+          "tags": [
+            "exterior",
+            "hero",
+            "facade"
+          ],
+          "caption": "Villa exterior",
+          "source": "https://www.pexels.com/photo/7031594/"
+        },
+        {
+          "pexelsId": 6032280,
+          "tags": [
+            "exterior",
+            "pool",
+            "garden"
+          ],
+          "caption": "Villa with pool and garden",
+          "source": "https://www.pexels.com/photo/6032280/"
+        },
+        {
+          "pexelsId": 14686150,
+          "tags": [
+            "exterior",
+            "garden"
+          ],
+          "caption": "Villa in the greens",
+          "source": "https://www.pexels.com/photo/14686150/"
+        },
+        {
+          "pexelsId": 8134821,
+          "tags": [
+            "exterior",
+            "facade"
+          ],
+          "caption": "Villa entrance",
+          "source": "https://www.pexels.com/photo/8134821/"
+        },
+        {
+          "pexelsId": 19064708,
+          "tags": [
+            "interior",
+            "living_room"
+          ],
+          "caption": "Living room",
+          "source": "https://www.pexels.com/photo/19064708/"
+        },
+        {
+          "pexelsId": 7535076,
+          "tags": [
+            "interior",
+            "kitchen"
+          ],
+          "caption": "Kitchen and dining",
+          "source": "https://www.pexels.com/photo/7535076/"
+        },
+        {
+          "pexelsId": 6447384,
+          "tags": [
+            "interior",
+            "bedroom"
+          ],
+          "caption": "Bedroom",
+          "source": "https://www.pexels.com/photo/6447384/"
+        },
+        {
+          "pexelsId": 6587900,
+          "tags": [
+            "interior",
+            "bathroom"
+          ],
+          "caption": "Bathroom",
+          "source": "https://www.pexels.com/photo/6587900/"
+        },
+        {
+          "pexelsId": 13811105,
+          "tags": [
+            "garden",
+            "kids_play_area",
+            "amenity"
+          ],
+          "caption": "Play area in the gardens",
+          "source": "https://www.pexels.com/photo/13811105/"
+        },
+        {
+          "pexelsId": 12485724,
+          "tags": [
+            "aerial",
+            "pool",
+            "clubhouse",
+            "amenity"
+          ],
+          "caption": "Clubhouse and community pool",
+          "source": "https://www.pexels.com/photo/12485724/"
+        }
+      ]
+    },
+    {
+      "name": "Urban Nest",
+      "location": "Wakad, Pune",
+      "builderName": "Kshitij Habitats",
+      "contactPhone": "+91 90000 00104",
+      "website": "https://urbannest.example",
+      "details": {
+        "configurations": [
+          "1 BHK, 450 sq ft",
+          "2 BHK, 680 sq ft"
+        ],
+        "priceRange": "₹48 Lakh onwards",
+        "amenities": [
+          "Gym",
+          "Kids play area",
+          "Garden",
+          "Multipurpose hall",
+          "Covered parking"
+        ],
+        "usps": [
+          "Smart homes at an easy price",
+          "Vastu-compliant layouts",
+          "Walk to shops and schools"
+        ],
+        "nearby": [
+          "Phoenix Mall Wakad, 5 min",
+          "Mumbai-Pune Expressway, 8 min",
+          "Hinjewadi IT Park, 10 min"
+        ],
+        "possession": "Mar 2028",
+        "offer": "Book your home at ₹51,000",
+        "targetAudience": "First-time buyers working in Hinjewadi"
+      },
+      "photos": [
+        {
+          "pexelsId": 18435516,
+          "tags": [
+            "exterior",
+            "hero",
+            "facade"
+          ],
+          "caption": "Building exterior",
+          "source": "https://www.pexels.com/photo/18435516/"
+        },
+        {
+          "pexelsId": 33898831,
+          "tags": [
+            "exterior",
+            "facade"
+          ],
+          "caption": "Balconies at sunset",
+          "source": "https://www.pexels.com/photo/33898831/"
+        },
+        {
+          "pexelsId": 38543683,
+          "tags": [
+            "exterior",
+            "entrance"
+          ],
+          "caption": "Entrance plaza",
+          "source": "https://www.pexels.com/photo/38543683/"
+        },
+        {
+          "pexelsId": 7545776,
+          "tags": [
+            "interior",
+            "living_room"
+          ],
+          "caption": "Living room",
+          "source": "https://www.pexels.com/photo/7545776/"
+        },
+        {
+          "pexelsId": 16056401,
+          "tags": [
+            "interior",
+            "kitchen"
+          ],
+          "caption": "Kitchen",
+          "source": "https://www.pexels.com/photo/16056401/"
+        },
+        {
+          "pexelsId": 7045996,
+          "tags": [
+            "interior",
+            "bedroom"
+          ],
+          "caption": "Bedroom",
+          "source": "https://www.pexels.com/photo/7045996/"
+        },
+        {
+          "pexelsId": 4992466,
+          "tags": [
+            "interior",
+            "bathroom"
+          ],
+          "caption": "Bathroom",
+          "source": "https://www.pexels.com/photo/4992466/"
+        },
+        {
+          "pexelsId": 20418606,
+          "tags": [
+            "gym",
+            "amenity"
+          ],
+          "caption": "Gym",
+          "source": "https://www.pexels.com/photo/20418606/"
+        },
+        {
+          "pexelsId": 33981160,
+          "tags": [
+            "aerial",
+            "garden",
+            "kids_play_area",
+            "amenity"
+          ],
+          "caption": "Garden and play area",
+          "source": "https://www.pexels.com/photo/33981160/"
+        }
+      ]
+    }
+  ]
 }

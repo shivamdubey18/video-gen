@@ -12,3 +12,4 @@ next-env.d.ts
 .claude/settings.local.json
 coverage/
 .DS_Store
+backend/prisma/raw/.photo-cache/
