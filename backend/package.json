@@ -14,7 +14,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "prisma db seed",
     "postinstall": "prisma generate",
-    "tts:smoke": "node --import tsx scripts/tts-smoke.ts"
+    "tts:smoke": "node --import tsx scripts/tts-smoke.ts",
+    "llm:smoke": "node --import tsx scripts/llm-smoke.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",

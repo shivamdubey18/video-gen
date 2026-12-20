@@ -25,7 +25,11 @@ const EnvSchema = z.object({
   S3_SECRET_ACCESS_KEY: z.string().optional(),
   S3_PUBLIC_BASE_URL: z.string().optional(),
 
-  LLM_PROVIDER: z.enum(["mock", "anthropic"]).default("mock"),
+  LLM_PROVIDER: z.enum(["mock", "ollama", "anthropic"]).default("mock"),
+  /** Local model server for LLM_PROVIDER=ollama (free; install from ollama.com and `ollama pull` the model). */
+  OLLAMA_URL: z.string().default("http://localhost:11434"),
+  OLLAMA_MODEL: z.string().default("gemma4:e4b"),
+  OLLAMA_TIMEOUT_MS: z.coerce.number().int().positive().default(180_000),
   LLM_MODEL: z.string().default("claude-opus-5-5"),
   ANTHROPIC_API_KEY: z.string().optional(),
 
