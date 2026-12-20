@@ -107,10 +107,74 @@ class ElevenLabsTts implements TtsProvider {
   }
 }
 
+/**
+ * Kokoro's English voices read Indian real-estate shorthand literally ("Cr" as "C R", "₹" as a symbol
+ * name), so voiceover text is rewritten into spoken form first. On-screen text is not affected.
+ */
+export function toSpokenEnglish(text: string): string {
+  return text
+    .replace(/₹\s*([\d.,]+)\s*(cr|crore|crores)\b/gi, "$1 crore rupees")
+    .replace(/₹\s*([\d.,]+)\s*(l|lac|lacs|lakh|lakhs)\b/gi, "$1 lakh rupees")
+    .replace(/₹\s*([\d.,]+)/g, "$1 rupees")
+    .replace(/\b([\d.,]+)\s*(cr)\b/gi, "$1 crore")
+    .replace(/\bsq\.?\s*ft\b/gi, "square feet")
+    .replace(/\bsq\.?\s*m\b/gi, "square metres")
+    .replace(/\b(\d+)\s*BHK\b/gi, "$1 B H K")
+    .replace(/\b(\d+)\s*mins?\b/gi, "$1 minutes")
+    .replace(/\bkm\b/gi, "kilometres")
+    .replace(/\bRERA\b/g, "Rera")
+    .replace(/\*/g, "");
+}
+
+/**
+ * Kokoro-82M (Apache-2.0), run locally on CPU via kokoro-js: free, no API key.
+ * kokoro-js only ships English voices (American/British accents), so other languages are sent to
+ * Google when GOOGLE_TTS_API_KEY is set, and fail clearly otherwise rather than mispronouncing them.
+ * The model (~90 MB at q8) is downloaded from Hugging Face on first use and cached.
+ */
+class KokoroTts implements TtsProvider {
+  readonly name = "kokoro";
+  private model?: Promise<import("kokoro-js", { with: { "resolution-mode": "import" } }).KokoroTTS>;
+  private queue: Promise<unknown> = Promise.resolve();
+  private google = new GoogleTts();
+
+  private load() {
+    this.model ??= import("kokoro-js").then(({ KokoroTTS }) =>
+      KokoroTTS.from_pretrained("onnx-community/Kokoro-82M-v1.0-ONNX", { dtype: env.KOKORO_DTYPE, device: "cpu" }),
+    );
+    // Allow a retry after a failed download instead of caching the rejection forever.
+    this.model.catch(() => (this.model = undefined));
+    return this.model;
+  }
+
+  async synthesize(text: string, language: string, voice: Voice) {
+    if (!/^en(-|$)/i.test(language)) {
+      if (env.GOOGLE_TTS_API_KEY) return this.google.synthesize(text, language, voice);
+      throw new Error(`Kokoro voices are English-only; set GOOGLE_TTS_API_KEY to narrate in "${language}"`);
+    }
+    const model = await this.load();
+    const spoken = toSpokenEnglish(text);
+    // One inference at a time: the CPU is the bottleneck, and parallel runs just contend for it.
+    const run = this.queue.then(() =>
+      model.generate(spoken, {
+        voice: (voice === "male" ? env.KOKORO_VOICE_MALE : env.KOKORO_VOICE_FEMALE) as never,
+        speed: env.TTS_SPEAKING_RATE,
+      }),
+    );
+    this.queue = run.catch(() => undefined);
+    const { audio, sampling_rate } = await run;
+    const pcm = Buffer.alloc(audio.length * 2);
+    for (let i = 0; i < audio.length; i++) pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(1, audio[i])) * 32767), i * 2);
+    return wavResult(pcmToWav(pcm, sampling_rate));
+  }
+}
+
 export const tts: TtsProvider = (() => {
   switch (env.TTS_PROVIDER) {
     case "dev":
       return new DevTts();
+    case "kokoro":
+      return new KokoroTts();
     case "google":
       return new GoogleTts();
     case "elevenlabs":

@@ -29,7 +29,12 @@ const EnvSchema = z.object({
   LLM_MODEL: z.string().default("claude-opus-5-5"),
   ANTHROPIC_API_KEY: z.string().optional(),
 
-  TTS_PROVIDER: z.enum(["none", "dev", "google", "elevenlabs"]).default("none"),
+  TTS_PROVIDER: z.enum(["none", "dev", "kokoro", "google", "elevenlabs"]).default("none"),
+  /** Kokoro (local, free, English-only) voice ids; see the kokoro-js voice list. af_heart is the highest-rated. */
+  KOKORO_VOICE_FEMALE: z.string().default("af_heart"),
+  KOKORO_VOICE_MALE: z.string().default("am_michael"),
+  /** Model precision: q8 is small and fast on CPU; fp32 is slightly cleaner but ~4x larger. */
+  KOKORO_DTYPE: z.enum(["fp32", "fp16", "q8", "q4", "q4f16"]).default("q8"),
   TTS_SPEAKING_RATE: z.coerce.number().min(0.25).max(2).default(1),
   GOOGLE_TTS_API_KEY: z.string().optional(),
   ELEVENLABS_API_KEY: z.string().optional(),
