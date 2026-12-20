@@ -15,27 +15,31 @@ async function main() {
     console.info(`template: ${t.key}`);
   }
 
-  // Built-in starter tracks, generated in code (no licensed audio needed).
+  // Built-in tracks: the audio file is always (re)written, because the database can outlive storage
+  // (e.g. a reused Postgres volume with a fresh checkout); skipping on an existing row would leave
+  // every built-in track pointing at a missing file and fail all renders that use music.
+  const upsertBuiltinTrack = async (title: string, data: { mood: string; url: string; durationSec?: number; bpm?: number; credit?: string }) => {
+    const existing = await prisma.musicTrack.findFirst({ where: { orgId: null, title } });
+    if (existing) await prisma.musicTrack.update({ where: { id: existing.id }, data: { url: data.url } });
+    else await prisma.musicTrack.create({ data: { title, ...data } });
+  };
+
+  // Built-in starter tracks, generated in code (no licensed audio needed). Synthesis is deterministic.
   const STARTER_CREDIT = "PropReel starter track (generated, free to use)";
   for (const preset of PRESETS) {
-    const exists = await prisma.musicTrack.findFirst({ where: { orgId: null, title: preset.title } });
-    if (exists) continue;
     const { wav, durationSec } = synthesize(preset);
     const slug = preset.title.toLowerCase().replace(/[^a-z0-9]+/g, "-");
     const { url } = await storage.put(`music/builtin/${slug}.wav`, wav, "audio/wav");
-    await prisma.musicTrack.create({
-      data: { title: preset.title, mood: preset.mood, url, durationSec, bpm: preset.bpm, credit: STARTER_CREDIT },
-    });
+    await upsertBuiltinTrack(preset.title, { mood: preset.mood, url, durationSec, bpm: preset.bpm, credit: STARTER_CREDIT });
     console.info(`music: ${preset.title} (${preset.mood}, ${Math.round(durationSec)}s)`);
   }
 
   // Licensed tracks you add to seed-data.json: { title, mood, file (path relative to prisma/raw), bpm?, credit }.
   for (const m of seed.music as { title: string; mood: string; file: string; bpm?: number; credit?: string }[]) {
-    if (await prisma.musicTrack.findFirst({ where: { orgId: null, title: m.title } })) continue;
     const body = readFileSync(path.resolve(__dirname, "raw", m.file));
     const type = m.file.endsWith(".wav") ? "audio/wav" : m.file.endsWith(".m4a") ? "audio/mp4" : "audio/mpeg";
     const { url } = await storage.put(`music/builtin/${path.basename(m.file)}`, body, type);
-    await prisma.musicTrack.create({ data: { title: m.title, mood: m.mood, url, bpm: m.bpm, credit: m.credit } });
+    await upsertBuiltinTrack(m.title, { mood: m.mood, url, bpm: m.bpm, credit: m.credit });
     console.info(`music: ${m.title}`);
   }
 
