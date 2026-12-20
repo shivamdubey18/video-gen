@@ -29,5 +29,6 @@ export async function generateScriptJob(data: PipelineJobs["generate-script"]) {
 }
 
 export async function generateScriptFailed(data: PipelineJobs["generate-script"], error: string) {
-  await prisma.video.update({ where: { id: data.videoId }, data: { status: "FAILED", error } });
+  // updateMany: the video may have been deleted while its script was being written.
+  await prisma.video.updateMany({ where: { id: data.videoId }, data: { status: "FAILED", error } });
 }

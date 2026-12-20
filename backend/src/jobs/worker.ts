@@ -41,11 +41,17 @@ worker.on("failed", async (job, err) => {
   const final = job.attemptsMade >= (job.opts.attempts ?? 1);
   if (!final) return;
   const message = err.message.slice(0, 500);
-  if (job.name === "analyze-asset") await assets.markTranscriptFailed((job.data as PipelineJobs["analyze-asset"]).assetId);
-  else if (job.name === "generate-script") await generateScriptFailed(job.data as PipelineJobs["generate-script"], message);
-  else {
-    const data = job.data as PipelineJobs["render-video"];
-    await renders.fail(data.videoId, data.renderJobId, message);
+  // This runs outside BullMQ's error handling: an exception here (e.g. the video was deleted while its
+  // job ran) would be an unhandled rejection and crash the worker, stalling every other user's job.
+  try {
+    if (job.name === "analyze-asset") await assets.markTranscriptFailed((job.data as PipelineJobs["analyze-asset"]).assetId);
+    else if (job.name === "generate-script") await generateScriptFailed(job.data as PipelineJobs["generate-script"], message);
+    else {
+      const data = job.data as PipelineJobs["render-video"];
+      await renders.fail(data.videoId, data.renderJobId, message);
+    }
+  } catch (e) {
+    console.error(`[worker] could not record failure of ${job.name} ${job.id}:`, e instanceof Error ? e.message : e);
   }
 });
 
